@@ -3,25 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- theme-color is supported by Chrome/Android; Firefox and Opera will simply ignore it -->
   <meta name="theme-color" content="#2d211b">
+  <meta name="msapplication-TileColor" content="#2d211b">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>HomeStyles Lamps</title>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>HomeStyle</title>
   <link rel="stylesheet" href="styles.css">
+  <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1702469324283515');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1702469324283515&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to products</a>
   <header class="page-header">
     <div class="brand">
       <img src="Logo/Luna.jpeg" alt="HomeStyles Lamps Logo" class="brand-logo">
-      <h1>HomeStyles Lamps</h1>
+      <h1>HomeStyle</h1>
       <p>Exquisite Illumination | Classical Elegance</p>
       <p class="tagline">Timeless Designs for Modern Living Spaces</p>
     </div>
 
-    <nav class="main-nav">
+    <nav class="main-nav" aria-label="Main navigation">
       <a href="#gallery">Gallery</a>
       <a href="#catalogue-details">Catalogue</a>
       <a href="#stores">Showroom</a>
       <a href="#contact">Contact</a>
+      <button class="cart-button" type="button" aria-label="Shopping cart">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+        <span class="cart-label">Cart</span>
+        <span class="cart-count">0</span>
+      </button>
     </nav>
   </header>
 
@@ -34,7 +60,7 @@
     </div>
   </section>
 
-  <main>
+  <main id="main-content">
     <section id="modern" class="section-card">
       <h2>Modern Collections</h2>
       <p>Contemporary designs featuring refined metalwork, geometric forms, and energy-efficient illumination for the discerning homeowner.</p>
@@ -90,14 +116,20 @@
       <h2>Gallery</h2>
       <p>Browse our catalogue-style lamp collection with product codes, prices, placement ideas, and showroom descriptions inspired by the HomeStyle catalogue. For the newest photos and styling updates, visit <a href="https://www.instagram.com/homestyletz?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@homestyletz</a>.</p>
       <div class="gallery-tools" aria-label="Catalogue filters">
-        <label for="product-search">Search products</label>
-        <input id="product-search" type="search" placeholder="Search code, price, or description">
-        <div class="filter-buttons" aria-label="Product type filter">
-          <button type="button" class="filter-button active" data-filter="all">All</button>
-          <button type="button" class="filter-button" data-filter="table">Table Lamps</button>
-          <button type="button" class="filter-button" data-filter="floor">Floor Lamps</button>
+        <div>
+          <label for="product-search">Search products</label>
+          <input id="product-search" type="search" placeholder="Search code, price, or description" autocomplete="off">
+        </div>
+        <div>
+          <span class="field-label" id="filter-label">Product type</span>
+          <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+            <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-button" data-filter="table" aria-pressed="false">Table Lamps</button>
+            <button type="button" class="filter-button" data-filter="floor" aria-pressed="false">Floor Lamps</button>
+          </div>
         </div>
       </div>
+      <p id="gallery-status" class="gallery-status" aria-live="polite">Showing all products.</p>
       <div class="catalogue-strip" aria-label="Catalogue service highlights">
         <div>
           <span class="catalogue-label">Free Delivery</span>
@@ -113,35 +145,38 @@
         </div>
       </div>
       <div class="gallery-grid">
-        <div class="gallery-item"><figure><img src="Images/IMG_1012.JPG.jpeg" alt="Lamp model RL9250-A"><figcaption><div><span class="lamp-code">RL9250-A</span><p>Statement floor lamp with a polished designer presence for lounges and reception spaces.</p></div><span class="lamp-price">600,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1017.JPG.jpeg" alt="Lamp model RL9250-C"><figcaption><div><span class="lamp-code">RL9250-C</span><p>Elegant tall lamp for adding soft ambient light beside sofas, consoles, or bedroom corners.</p></div><span class="lamp-price">650,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1040.JPG.jpeg" alt="Lamp model RT9291"><figcaption><div><span class="lamp-code">RT9291</span><p>Refined table lamp with a warm shade, made for bedside tables and cozy reading corners.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1047.JPG.jpeg" alt="Lamp model RT8037-A-BK"><figcaption><div><span class="lamp-code">RT8037-A-BK</span><p>Compact black accent lamp for desks, side tables, and modern apartment styling.</p></div><span class="lamp-price">250,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1052.JPG.jpeg" alt="Lamp model RT8037-B-BK"><figcaption><div><span class="lamp-code">RT8037-B-BK</span><p>Clean black table lamp with a simple profile that blends easily into contemporary rooms.</p></div><span class="lamp-price">250,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1058.JPG.jpeg" alt="Lamp model RL9142"><figcaption><div><span class="lamp-code">RL9142</span><p>Premium floor lamp built for a bold living-room focal point and generous ambient glow.</p></div><span class="lamp-price">800,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1060.JPG.jpeg" alt="Lamp model RL9253-GD"><figcaption><div><span class="lamp-code">RL9253-GD</span><p>Gold-tone floor lamp that brings a luxe finish to classic and modern interiors.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1077.JPG.jpeg" alt="Lamp model RL9253-BK"><figcaption><div><span class="lamp-code">RL9253-BK</span><p>Black floor lamp with a sleek silhouette for calm, polished evening lighting.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1257.JPG.jpeg" alt="Lamp model RT9270-S"><figcaption><div><span class="lamp-code">RT9270-S</span><p>Small table lamp sized for bedside styling, entry consoles, and layered lighting setups.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1264.JPG.jpeg" alt="Lamp model RT9270-M"><figcaption><div><span class="lamp-code">RT9270-M</span><p>Medium table lamp with a balanced scale for living rooms, studies, and bedrooms.</p></div><span class="lamp-price">450,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1273.JPG.jpeg" alt="Lamp model RL9270"><figcaption><div><span class="lamp-code">RL9270</span><p>Matching floor lamp option for a coordinated, showroom-ready lighting set.</p></div><span class="lamp-price">650,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1297.JPG.jpeg" alt="Lamp model RT8010-S"><figcaption><div><span class="lamp-code">RT8010-S</span><p>Decorative small lamp with a soft glow, ideal for nightstands and accent tables.</p></div><span class="lamp-price">300,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1302.JPG.jpeg" alt="Lamp model RT9279"><figcaption><div><span class="lamp-code">RT9279</span><p>Stylish table lamp that adds instant warmth to sitting rooms and guest bedrooms.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1308.JPG.jpeg" alt="Lamp model RL9279"><figcaption><div><span class="lamp-code">RL9279</span><p>Floor companion piece for elegant ambient lighting across larger seating areas.</p></div><span class="lamp-price">550,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1320.JPG.jpeg" alt="Lamp model RL9180"><figcaption><div><span class="lamp-code">RL9180</span><p>Graceful floor lamp for relaxed corners, soft evening light, and finished interiors.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1326.JPG.jpeg" alt="Lamp model RL9091"><figcaption><div><span class="lamp-code">RL9091</span><p>Full-height statement lamp with classic appeal and a premium room-making finish.</p></div><span class="lamp-price">600,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1333.JPG.jpeg" alt="Lamp model RT9311"><figcaption><div><span class="lamp-code">RT9311</span><p>Affordable table lamp for adding warmth and style without taking up much space.</p></div><span class="lamp-price">250,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1354.JPG.jpeg" alt="Lamp model RL9311"><figcaption><div><span class="lamp-code">RL9311</span><p>Tall version for coordinated lighting, perfect next to armchairs and sideboards.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1364.JPG.jpeg" alt="Lamp model RT8033-BK"><figcaption><div><span class="lamp-code">RT8033-BK</span><p>Black table lamp with a tidy modern look for workspaces and bedside setups.</p></div><span class="lamp-price">300,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1370.JPG (1).jpeg" alt="Lamp model RT8033-WH"><figcaption><div><span class="lamp-code">RT8033-WH</span><p>White table lamp that keeps interiors bright, fresh, and easy to style.</p></div><span class="lamp-price">300,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1377.JPG.jpeg" alt="Lamp model RT8040"><figcaption><div><span class="lamp-code">RT8040</span><p>Decorative table lamp for polished surfaces, soft mood lighting, and gift-ready styling.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1388.JPG.jpeg" alt="Lamp model RT8041"><figcaption><div><span class="lamp-code">RT8041</span><p>Premium table lamp with a confident profile for lounges, offices, and bedroom suites.</p></div><span class="lamp-price">450,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1396.JPG.jpeg" alt="Lamp model RT9272-A"><figcaption><div><span class="lamp-code">RT9272-A</span><p>Series A table lamp designed for warm ambience and a refined decorative touch.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1401.JPG.jpeg" alt="Lamp model RT9272-B"><figcaption><div><span class="lamp-code">RT9272-B</span><p>Series B table lamp with a slightly elevated finish for classic home styling.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1409.JPG.jpeg" alt="Lamp model RT9272-C"><figcaption><div><span class="lamp-code">RT9272-C</span><p>Series C table lamp for a richer accent look and warm, welcoming light.</p></div><span class="lamp-price">450,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1425.JPG.jpeg" alt="Lamp model RT8039-GD"><figcaption><div><span class="lamp-code">RT8039-GD</span><p>Gold accent table lamp that brings a boutique-hotel feel to side tables and consoles.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1438.JPG.jpeg" alt="Lamp model RT8039-BK"><figcaption><div><span class="lamp-code">RT8039-BK</span><p>Black accent table lamp with a strong modern finish and soft decorative glow.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
-        <div class="gallery-item"><figure><img src="Images/IMG_1444.JPG (1).jpeg" alt="Lamp model RT8038-A"><figcaption><div><span class="lamp-code">RT8038-A</span><p>Designer table lamp with a sculptural accent look for standout interior styling.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
-      </div>
+        <div class="gallery-item"><figure><img src="Images/B.png" alt="Lamp model RT9250-A"><figcaption><div><span class="lamp-code">IMPERIAL CONE BLACK</span><p>Statement floor lamp with a polished designer presence for lounges and reception spaces.</p></div><span class="lamp-price">600,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/A.png" alt="Lamp model RT9250-C"><figcaption><div><span class="lamp-code">IMPERIAL CONE BROWN</span><p>Elegant tall lamp for adding soft ambient light beside sofas, consoles, or bedroom corners.</p></div><span class="lamp-price">650,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/C.png" alt="Lamp model RT9291"><figcaption><div><span class="lamp-code">BONHOMME</span><p>Refined table lamp with a warm shade, made for bedside tables and cozy reading corners.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/D.png" alt="Lamp model RT8037-A-BK"><figcaption><div><span class="lamp-code">MINIMALIST</span><p>Compact black accent lamp for desks, side tables, and modern apartment styling.</p></div><span class="lamp-price">250,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/E.png" alt="Lamp model RT8037-B-BK"><figcaption><div><span class="lamp-code">MINIMALIST</span><p>Clean black table lamp with a simple profile that blends easily into contemporary rooms.</p></div><span class="lamp-price">250,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/F.png" alt="Lamp model RL9142"><figcaption><div><span class="lamp-code">JAPANESE RATTAN</span><p>Premium floor lamp built for a bold living-room focal point and generous ambient glow.</p></div><span class="lamp-price">800,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/G.png" alt="Lamp model RL9253-GD"><figcaption><div><span class="lamp-code">ARC GOLD</span><p>Gold-tone floor lamp that brings a luxe finish to classic and modern interiors.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/H.png" alt="Lamp model RL9253-BK"><figcaption><div><span class="lamp-code">ARC BLACK</span><p>Black floor lamp with a sleek silhouette for calm, polished evening lighting.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/I.png" alt="Lamp model RT9270-S"><figcaption><div><span class="lamp-code">SPECTRAL SMALL</span><p>Small table lamp sized for bedside styling, entry consoles, and layered lighting setups.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/J.png" alt="Lamp model RT9270-M"><figcaption><div><span class="lamp-code">SPECTRAL MEDIUM</span><p>Medium table lamp with a balanced scale for living rooms, studies, and bedrooms.</p></div><span class="lamp-price">450,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/K.png" alt="Lamp model RL9270"><figcaption><div><span class="lamp-code">SPECTRAL</span><p>Matching floor lamp option for a coordinated, showroom-ready lighting set.</p></div><span class="lamp-price">650,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/L.png" alt="Lamp model RT8010-S"><figcaption><div><span class="lamp-code">PANTHELLA</span><p>Decorative small lamp with a soft glow, ideal for nightstands and accent tables.</p></div><span class="lamp-price">300,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/M.png" alt="Lamp model RT9279"><figcaption><div><span class="lamp-code">ADESSO WAYLON TABLE</span><p>Stylish table lamp that adds instant warmth to sitting rooms and guest bedrooms.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/N.png" alt="Lamp model RL9279"><figcaption><div><span class="lamp-code">ADESSO WAYLON FLOOR</span><p>Floor companion piece for elegant ambient lighting across larger seating areas.</p></div><span class="lamp-price">550,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/O.png" alt="Lamp model RL9180"><figcaption><div><span class="lamp-code">GETA TASK</span><p>Graceful floor lamp for relaxed corners, soft evening light, and finished interiors.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/P.png" alt="Lamp model RL9091"><figcaption><div><span class="lamp-code">MORDEN ARCH</span><p>Full-height statement lamp with classic appeal and a premium room-making finish.</p></div><span class="lamp-price">600,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/R.png" alt="Lamp model RT9311"><figcaption><div><span class="lamp-code">ALMEDA TABLE</span><p>Affordable table lamp for adding warmth and style without taking up much space.</p></div><span class="lamp-price">250,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/Q.png" alt="Lamp model RL9311"><figcaption><div><span class="lamp-code">ALMEDA FLOOR</span><p>Tall version for coordinated lighting, perfect next to armchairs and sideboards.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/S.png" alt="Lamp model RT8033-BK"><figcaption><div><span class="lamp-code">GLO BLACK</span><p>Black table lamp with a tidy modern look for workspaces and bedside setups.</p></div><span class="lamp-price">300,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/T.png" alt="Lamp model RT8033-WH"><figcaption><div><span class="lamp-code">GLO WHITE</span><p>White table lamp that keeps interiors bright, fresh, and easy to style.</p></div><span class="lamp-price">300,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/U.png" alt="Lamp model RT8040"><figcaption><div><span class="lamp-code">CARME PORTABLE</span><p>Decorative table lamp for polished surfaces, soft mood lighting, and gift-ready styling.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/V.png" alt="Lamp model RT8041"><figcaption><div><span class="lamp-code">NORTHERN KIN</span><p>Premium table lamp with a confident profile for lounges, offices, and bedroom suites.</p></div><span class="lamp-price">450,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/W.png" alt="Lamp model RT9272-A"><figcaption><div><span class="lamp-code">LOOPI A</span><p>Series A table lamp designed for warm ambience and a refined decorative touch.</p></div><span class="lamp-price">350,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/X.png" alt="Lamp model RT9272-B"><figcaption><div><span class="lamp-code">LOOPI B</span><p>Series B table lamp with a slightly elevated finish for classic home styling.</p></div><span class="lamp-price">400,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/Y.png" alt="Lamp model RT9272-C"><figcaption><div><span class="lamp-code">LOOPI C</span><p>Series C table lamp for a richer accent look and warm, welcoming light.</p></div><span class="lamp-price">450,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/Z.png" alt="Lamp model RT8039-GD"><figcaption><div><span class="lamp-code">ZUIVER NOMARD GOLD</span><p>Gold accent table lamp that brings a boutique-hotel feel to side tables and consoles.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/1.png" alt="Lamp model RT8039-BK"><figcaption><div><span class="lamp-code">ZUIVER NOMARD BLACK</span><p>Black accent table lamp with a strong modern finish and soft decorative glow.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/3.png" alt="Lamp model RT8038-A"><figcaption><div><span class="lamp-code">THE LUMETRA CLEAR</span><p>Designer table lamp with a sculptural accent look for standout interior styling.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/2.png" alt="Lamp model RT8038-B"><figcaption><div><span class="lamp-code">THE LUMETRA BLACK</span><p>Black accent table lamp with a sculptural profile for modern and classic interiors.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/4.PNG" alt="Lamp model RT8038-B"><figcaption><div><span class="lamp-code">THE LUMETRA BLACK</span><p>Black accent table lamp with a sculptural profile for modern and classic interiors.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
+        <div class="gallery-item"><figure><img src="Images/5.PNG" alt="Lamp model RT8038-B"><figcaption><div><span class="lamp-code">THE LUMETRA BLACK</span><p>Black accent table lamp with a sculptural profile for modern and classic interiors.</p></div><span class="lamp-price">500,000/=</span></figcaption></figure></div>
+    </div>
     </section>
 
     <section id="catalogue-details" class="section-card catalogue-details">
@@ -176,17 +211,17 @@
       <p>Inspired by the catalogue review pages, these notes show how customers style HomeStyle lamps in bedrooms, lounges, and warm dining spaces.</p>
       <div class="review-grid">
         <article class="review-card">
-          <img src="Images/IMG_1040.JPG.jpeg" alt="Bedside lamp styling">
+          <img src="Images/CC.jpg" alt="Bedside lamp styling">
           <h3>Bedside Ambience</h3>
           <p>Soft light for a calm nightstand setup, ideal for bedrooms that need warmth without harsh overhead lighting.</p>
         </article>
         <article class="review-card">
-          <img src="Images/IMG_1273.JPG.jpeg" alt="Living room floor lamp styling">
+          <img src="Images/AA.png" alt="Living room floor lamp styling">
           <h3>Living Statement</h3>
           <p>A taller floor lamp adds height, balance, and a refined glow beside lounge seating or media walls.</p>
         </article>
         <article class="review-card">
-          <img src="Images/IMG_1425.JPG.jpeg" alt="Dining and console lamp styling">
+          <img src="Images/BB.JPG" alt="Dining and console lamp styling">
           <h3>Dining Space Warmth</h3>
           <p>Gold and black accent lamps help dining spaces, console tables, and showcase areas feel finished and welcoming.</p>
         </article>
@@ -256,6 +291,27 @@
     <a href="tel:+255757333359">Call</a>
   </nav>
   <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
+
+  <!-- Cart Overlay -->
+  <div class="cart-overlay"></div>
+
+  <!-- Shopping Cart Panel -->
+  <div class="cart-panel" aria-label="Shopping cart" role="dialog" aria-modal="true">
+    <div class="cart-panel-header">
+      <h2>Shopping Cart</h2>
+      <button class="cart-close" type="button" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items"></div>
+    <div class="cart-summary">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span class="cart-total-price">TZS.0/=</span>
+      </div>
+      <button class="checkout-btn" type="button">Checkout</button>
+      <button class="continue-shopping-btn" type="button">Continue Shopping</button>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
